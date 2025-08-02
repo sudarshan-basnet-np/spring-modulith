@@ -14,8 +14,9 @@ class ParkingSystemApplicationTests {
 		ApplicationModules modules = ApplicationModules.of(ParkingSystemApplication.class).verify();
 
 		new Documenter(modules)
-				.writeModulesAsPlantUml()
-				.writeIndividualModulesAsPlantUml();
+//				.writeModulesAsPlantUml()
+//				.writeIndividualModulesAsPlantUml()
+				.writeDocumentation();
 	}
 
 }

@@ -1,8 +1,10 @@
 package com.sush.parking_system.entry;
 
 
+import com.sush.parking_system.allocation.SlotApplicationService;
 import com.sush.parking_system.event.VehicleEnteredEvent;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 
@@ -13,11 +15,17 @@ public class EntryService {
 
     private final ParkingEntryRepository parkingEntryRepository;
     private final ApplicationEventPublisher applicationEventPublisher;
+    private final SlotApplicationService slotApplicationService;
+
+//    @Autowired
+//    private  SlotApplicationService slotApplicationService;
 
     public EntryService(ParkingEntryRepository parkingEntryRepository,
-                        ApplicationEventPublisher applicationEventPublisher) {
+                        ApplicationEventPublisher applicationEventPublisher,
+                        SlotApplicationService slotApplicationService) {
         this.parkingEntryRepository = parkingEntryRepository;
         this.applicationEventPublisher = applicationEventPublisher;
+        this.slotApplicationService = slotApplicationService;
     }
 
     /*
@@ -32,6 +40,11 @@ public class EntryService {
         if(StringUtils.isBlank(vehicleNumber)){
             return;
         }
+
+        if(slotApplicationService.getNextAvailableSlot() == null) {
+            throw new RuntimeException("No available slot!!!");
+        }
+
         ParkingEntry parkingEntry = new ParkingEntry();
         parkingEntry.setVehicleNumber(vehicleNumber);
         parkingEntry.setEntryTime(LocalDateTime.now());

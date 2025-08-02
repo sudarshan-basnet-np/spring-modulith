@@ -38,4 +38,9 @@ public class SlotApplicationService {
 
         logger.info("Removing slot {} to vehicle {}", slotDB.getSlotCode(), event.vehicleNumber() );
     }
+
+    //Trying to fetch from another service
+    public Slot getNextAvailableSlot() {
+        return slotRepository.findFirstByAvailableTrue().orElseThrow( () ->  new RuntimeException("No available slot"));
+    }
 }
